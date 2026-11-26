@@ -13,6 +13,9 @@ Dashboard interactivo que muestra la evolución de los ingresos y gastos del Est
 | Página | Contenido |
 |---|---|
 | **Resumen** | KPIs fiscales del año seleccionado, balance trimestral y evolución histórica del superávit/déficit |
+
+| **Datos en tiempo real** | Resumen de cifras obtenidos directamente de la api del banco central, incluye 2026 |
+
 | **Ingresos y Gastos** | Línea histórica 2017–2025, variación anual y tabla resumen |
 | **Composición** | Desagregación de gastos e ingresos por subcategoría, con gráfico de torta por año |
 | **Deuda** | Financiamiento trimestral, endeudamiento externo vs interno y Bono de Reconocimiento |
@@ -32,18 +35,21 @@ dashboard_macroeconomia_chile/
 │
 ├── pages/
 │   ├── 1_resumen.py
-│   ├── 2_ingresos_gastos.py
-│   ├── 3_composicion.py
-│   └── 4_deuda.py
+│   ├── 2_datos_en_tiempo_real.py
+│   ├── 3_ingresos_gastos.py
+│   ├── 4_composicion.py
+│   └── 5_deuda.py
 │
 ├── scripts/
 │   ├── calculos.py               # Funciones reutilizables de cálculo
+├   |── operaciones.py            # Consultas a api banco central
 │   ├── procesar_ingresos.py      # Genera ingresos_largo.csv
 │   ├── procesar_gastos.py        # Genera gastos_largo.csv
 │   ├── procesar_anf.py           # Genera anf_largo.csv
 │   ├── procesar_af.py            # Genera af_largo.csv
 │   ├── procesar_pasivos.py       # Genera pasivos_netos.csv
 │   └── procesar_ipc.py           # Genera ipc_trimestral.csv
+│   └── remuneraciones.py         # Calculo de remuneraciones
 │
 ├── data/
 │   └── processed_data/           # CSV procesados (incluidos en el repo)
